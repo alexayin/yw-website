@@ -101,6 +101,18 @@
             text-align: center;
         }
 
+        /* Subtle dot-grid texture */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+        }
+
         /* Radial glow behind hero text */
         .hero::after {
             content: '';
@@ -108,16 +120,22 @@
             top: 40%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 700px;
-            height: 500px;
-            background: radial-gradient(ellipse, rgba(60,90,180,0.18) 0%, transparent 70%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(60,90,180,0.22) 0%, transparent 65%);
             pointer-events: none;
+            animation: glowPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.08); }
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
-            max-width: 720px;
+            max-width: 820px;
         }
 
         .hero-eyebrow {
@@ -131,40 +149,114 @@
 
         .hero-content h1 {
             font-family: 'DM Serif Display', serif;
-            font-size: 5rem;
+            font-size: 5.5rem;
             font-weight: 400;
             line-height: 1.05;
             color: #f0f2f8;
             margin-bottom: 1.75rem;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content h1 em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent) 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .hero-tagline {
             font-size: 1.15rem;
             color: var(--text-muted);
             font-weight: 300;
-            max-width: 480px;
+            max-width: 500px;
             margin: 0 auto 2.5rem;
             line-height: 1.7;
         }
 
+        .hero-cta-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
         .hero-cta {
             display: inline-block;
-            color: var(--text);
+            color: #fff;
             padding: 0.85rem 2.25rem;
             border-radius: 999px;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--accent);
+            background: var(--accent);
             transition: all 0.3s;
             letter-spacing: 0.02em;
         }
 
         .hero-cta:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.35);
+            background: rgba(123,156,255,0.82);
+            border-color: rgba(123,156,255,0.82);
+            transform: translateY(-1px);
+        }
+
+        .hero-cta-secondary {
+            display: inline-block;
+            color: var(--text-muted);
+            padding: 0.85rem 2.25rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: transparent;
+            transition: all 0.3s;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-cta-secondary:hover {
+            color: var(--text);
+            border-color: rgba(255,255,255,0.28);
+        }
+
+        /* Hero stats bar */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stat {
+            flex: 1;
+            max-width: 160px;
+            text-align: center;
+            padding: 0 1.5rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .hero-stat:last-child {
+            border-right: none;
+        }
+
+        .hero-stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
         }
 
         /* Sections */
@@ -509,10 +601,13 @@
         }
 
         @media (max-width: 768px) {
-            .hero-content h1 { font-size: 3rem; }
+            .hero-content h1 { font-size: 3.2rem; }
             .nav-links { display: none; }
             .founder-card { flex-direction: column; align-items: center; text-align: center; }
             .founder-info { text-align: center; }
+            .hero-stats { gap: 0; }
+            .hero-stat { padding: 0 1rem; max-width: none; }
+            .hero-stat-number { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -529,10 +624,31 @@
 
     <section class="hero">
         <div class="hero-content">
-            <p class="hero-eyebrow">Investment & Advisory</p>
-            <h1>Yinnovest</h1>
-            <p class="hero-tagline">Founder-led investment and strategic advisory for technology companies.</p>
-            <a href="mailto:contact@yinnovest.com" class="hero-cta">Get in Touch</a>
+            <p class="hero-eyebrow">Founder-led Investment & Advisory</p>
+            <h1>Founders<br>backing <em>founders</em>.</h1>
+            <p class="hero-tagline">Yinnovest brings operator experience and patient capital to a select portfolio of ambitious technology companies with global potential.</p>
+            <div class="hero-cta-row">
+                <a href="mailto:contact@yinnovest.com" class="hero-cta">Get in Touch</a>
+                <a href="#portfolio" class="hero-cta-secondary">View Portfolio →</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">4</div>
+                    <div class="hero-stat-label">Successful Exits</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">40+</div>
+                    <div class="hero-stat-label">M&As Advised</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10+</div>
+                    <div class="hero-stat-label">Markets</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">15+</div>
+                    <div class="hero-stat-label">Years Building</div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -556,7 +672,7 @@
             </div>
             <div class="founder-info">
                 <h3>Alexander Yin</h3>
-                <p class="title">Founder & Principal (known as Alex)</p>
+                <p class="title">Founder & Principal</p>
                 <p>Alex is a technology entrepreneur and investor with deep experience in building and scaling businesses. Through Yinnovest, he partners closely with a select group of companies to drive disciplined growth, operational excellence, and long-term value creation.</p>
                 <a href="mailto:alexander.yin@yinnovest.com" class="founder-cta">Get in touch →</a>
             </div>
